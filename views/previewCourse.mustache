@@ -1,0 +1,28 @@
+{{> partials/header }}
+
+<h2>Preview Course Details 👀</h2>
+
+<div class="course-card">
+  <h3>{{course.name}}</h3>
+  <p><strong>Description:</strong> {{course.description}}</p>
+  <p><strong>Start Date:</strong> {{course.startDate}}</p>
+  <p><strong>End Date:</strong> {{course.endDate}}</p>
+  <p><strong>Location:</strong> {{course.location}}</p>
+  <p><strong>Price:</strong> £{{course.price}}</p>
+</div>
+
+<form method="POST" action="/courses/create">
+  <input type="hidden" name="name" value="{{course.name}}">
+  <input type="hidden" name="description" value="{{course.description}}">
+  <input type="hidden" name="startDate" value="{{course.startDate}}">
+  <input type="hidden" name="endDate" value="{{course.endDate}}">
+  <input type="hidden" name="location" value="{{course.location}}">
+  <input type="hidden" name="price" value="{{course.price}}">
+  <button type="submit" class="btn" style="margin-top: 20px;">Confirm & Add Course</button>
+</form>
+
+<p style="margin-top: 20px;">
+  <a href="/courses/new" class="btn-secondary">← Go Back & Edit</a>
+</p>
+
+{{> partials/footer }}

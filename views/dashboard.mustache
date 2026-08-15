@@ -1,0 +1,55 @@
+{{> partials/header }}
+
+<div class="container">
+
+  <div class="admin-header">
+    <h1>Admin Dashboard 🛠️</h1>
+    <a href="/courses/new" class="btn">+ Add New Course</a>
+  </div>
+
+  {{#courses.length}}
+    {{#courses}}
+      <div class="admin-course">
+        <h3>{{name}}</h3>
+        <p>{{description}}</p>
+
+        <div class="admin-actions">
+        <a href="/courses/edit/{{_id}}" class="btn-secondary">Edit</a>
+          <form method="POST" action="/courses/delete/{{_id}}">
+            <button type="submit" class="btn-secondary">Delete Course</button>
+          </form>
+        </div>
+
+        <h4 style="margin-top:20px;">Classes:</h4>
+
+        {{#classes.length}}
+          <div class="admin-class-list">
+            {{#classes}}
+              <div class="admin-class">
+                <strong>{{name}}</strong> ({{category}})
+                <br> {{date}} at {{time}} - £{{price}} - {{location}}
+
+                <div class="admin-actions">
+                  <a href="/classes/edit/{{_id}}" class="btn-secondary">Edit</a>
+                  <a href="/classes/participants/{{_id}}" class="btn-secondary">Participants</a>
+                  <form method="POST" action="/classes/delete/{{_id}}">
+                    <button type="submit" class="btn-danger">Delete</button>
+                  </form>
+                </div>
+              </div>
+            {{/classes}}
+          </div>
+        {{/classes.length}}
+
+        <a href="/classes/new/{{_id}}" class="btn add-class-btn">+ Add Class</a>
+      </div>
+    {{/courses}}
+  {{/courses.length}}
+
+  {{^courses.length}}
+    <p>No courses yet. Add one to get started!</p>
+  {{/courses.length}}
+
+</div>
+
+{{> partials/footer }}

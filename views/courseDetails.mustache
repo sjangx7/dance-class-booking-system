@@ -1,0 +1,62 @@
+{{> partials/header}}
+
+<div class="container">
+
+  <div class="course-header text-center">
+    <h1>{{course.name}}</h1>
+    <p class="course-location">{{course.location}} | {{course.startDate}} - {{course.endDate}}</p>
+    <p class="course-price">Full Course: £{{course.price}}</p>
+  </div>
+
+  <div class="text-center mt-4">
+    {{#user}}
+      <form method="POST" action="/courses/book/{{course._id}}">
+        <button type="submit" class="btn">Book Full Course</button>
+      </form>
+    {{/user}}
+
+    {{^user}}
+      <h3>Book Full Course as Guest</h3>
+      <form method="POST" action="/courses/public/book/{{course._id}}">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <button type="submit" class="btn mt-2">Book Course</button>
+      </form>
+    {{/user}}
+  </div>
+
+  <h2 class="mt-5">Classes in This Course</h2>
+
+  {{#classes.length}}
+    <div class="class-listing">
+      {{#classes}}
+        <div class="class-card">
+          <h2>{{name}}</h2>
+          <p class="class-meta">{{date}} at {{time}} | {{location}}</p>
+          <p class="class-category">Level: {{category}}</p>
+          <p class="class-price">£{{price}}</p>
+          <p>{{description}}</p>
+       
+            <form method="POST" action="/classes/book/{{_id}}">
+              <button type="submit" class="btn mt-1">Book This Class</button>
+            </form>
+            
+            <h4>Guest Booking</h4>
+            <form method="POST" action="/classes/public/book/{{_id}}">
+              <input type="text" name="name" placeholder="Your Name" required>
+              <input type="email" name="email" placeholder="Your Email" required>
+              <button type="submit" class="btn mt-1">Book This Class</button>
+            </form>
+
+        </div>
+      {{/classes}}
+    </div>
+  {{/classes.length}}
+
+  {{^classes.length}}
+    <p>No classes available yet for this course.</p>
+  {{/classes.length}}
+
+</div>
+
+{{> partials/footer}}

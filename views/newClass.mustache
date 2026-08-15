@@ -1,0 +1,39 @@
+{{> partials/header}}
+
+<div class="container">
+
+  <h1 class="text-center mb-4">Add Class to "{{course.name}}"</h1>
+
+  <form method="POST" action="/classes/new/{{course._id}}" class="form-glass">
+
+    <label>Class Name</label>
+    <input type="text" name="name" required>
+
+    <label>Category</label>
+    <select name="category" required>
+      <option value="">Choose</option>
+      <option value="Beginner">Beginner</option>
+      <option value="Intermediate">Intermediate</option>
+      <option value="Advanced">Advanced</option>
+    </select>
+
+    <label>Date</label>
+    <input type="date" name="date" required>
+
+    <label>Time</label>
+    <input type="time" name="time" required>
+
+    <label>Location</label>
+    <input type="text" name="location" required>
+
+    <label>Price (£)</label>
+    <input type="number" step="0.01" name="price" required>
+
+    <button type="submit" class="btn mt-2">Add Class</button>
+    <a href="/dashboard" class="btn-secondary mt-2">Cancel</a>
+
+  </form>
+
+</div>
+
+{{> partials/footer}}

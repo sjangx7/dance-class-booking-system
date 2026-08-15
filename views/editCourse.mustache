@@ -1,0 +1,29 @@
+{{> partials/header }}
+
+<h2>Edit Course</h2>
+
+<form method="POST" action="/courses/edit/{{course._id}}">
+  <label>Course Name:</label>
+  <input type="text" name="name" value="{{course.name}}" required>
+
+  <label>Description:</label>
+  <textarea name="description" required>{{course.description}}</textarea>
+
+  <label>Start Date:</label>
+  <input type="date" name="startDate" value="{{course.startDate}}" required>
+
+  <label>End Date:</label>
+  <input type="date" name="endDate" value="{{course.endDate}}" required>
+
+  <label>Location:</label>
+  <input type="text" name="location" value="{{course.location}}" required>
+
+  <label>Price (£):</label>
+  <input type="number" name="price" value="{{course.price}}" required>
+
+  <button type="submit" class="btn">Update Course</button>
+</form>
+
+<a href="/dashboard" class="btn-secondary">← Back to Dashboard</a>
+
+{{> partials/footer }}

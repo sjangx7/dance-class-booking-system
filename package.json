@@ -1,0 +1,24 @@
+{
+  "name": "dance-class-booking-system",
+  "version": "1.0.0",
+  "description": "Full-stack dance course and class booking system built with Node.js, Express, Mustache and NeDB.",
+  "main": "index.js",
+  "author": "Sae Jang",
+  "license": "MIT",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "seed-demo": "node scripts/seedDemoData.js",
+    "seed-admin": "node scripts/seedAdmin.js"
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "express": "^4.18.2",
+    "express-session": "^1.17.3",
+    "mustache-express": "^1.3.2",
+    "nedb": "^1.8.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}

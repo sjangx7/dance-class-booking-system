@@ -1,0 +1,54 @@
+{{> partials/header }}
+
+<div class="container">
+
+  <h1>Add a New Course 📝</h1>
+  <p style="margin-bottom: 20px;">Fill in the details below to create a new dance class.</p>
+
+  {{#errors}}
+    <div style="color: red; margin-bottom: 15px;">
+      <ul>
+        {{#errors.name}}<li>{{errors.name}}</li>{{/errors.name}}
+        {{#errors.description}}<li>{{errors.description}}</li>{{/errors.description}}
+        {{#errors.startDate}}<li>{{errors.startDate}}</li>{{/errors.startDate}}
+        {{#errors.endDate}}<li>{{errors.endDate}}</li>{{/errors.endDate}}
+        {{#errors.location}}<li>{{errors.location}}</li>{{/errors.location}}
+        {{#errors.price}}<li>{{errors.price}}</li>{{/errors.price}}
+      </ul>
+    </div>
+  {{/errors}}
+
+  <form method="POST" action="/courses/preview">
+
+    <label>Course Name</label>
+    <input type="text" name="name" value="{{form.name}}" required>
+
+    <label>Description</label>
+    <textarea name="description" required>{{form.description}}</textarea>
+
+    <label>Start Date</label>
+    <input type="date" name="startDate" value="{{form.startDate}}" required>
+
+    <label>End Date</label>
+    <input type="date" name="endDate" value="{{form.endDate}}" required>
+
+    <label>Location</label>
+    <select name="location" required>
+      <option value="">Select Location</option>
+      <option value="London" {{#form.locationLondon}}selected{{/form.locationLondon}}>London</option>
+      <option value="Manchester" {{#form.locationManchester}}selected{{/form.locationManchester}}>Manchester</option>
+      <option value="Birmingham" {{#form.locationBirmingham}}selected{{/form.locationBirmingham}}>Birmingham</option>
+    </select>
+
+    <label>Price (£)</label>
+    <input type="number" step="0.01" name="price" value="{{form.price}}" required>
+
+    <button type="submit" class="btn" style="margin-top: 15px;">Preview Course</button>
+
+  </form>
+
+  <a href="/dashboard" class="btn-secondary" style="margin-top: 20px; display: inline-block;">← Back to Dashboard</a>
+
+</div>
+
+{{> partials/footer }}

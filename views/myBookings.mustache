@@ -1,0 +1,56 @@
+{{> partials/header }}
+
+<div class="container text-center">
+  <h1>My Bookings</h1>
+
+  <!-- Courses Booked -->
+  <h2 class="mt-4">Courses Booked</h2>
+
+  {{#myCourses.length}}
+    <div class="booking-list">
+      {{#myCourses}}
+        <div class="booking-card">
+          <h3>{{name}}</h3>
+          <p>{{description}}</p>
+          <p><strong>Location:</strong> {{location}}</p>
+          <p><strong>Duration:</strong> {{startDate}} to {{endDate}}</p>
+
+          <form method="POST" action="/bookings/cancel/{{bookingId}}">
+            <button type="submit" class="btn-danger mt-1">Cancel Course Booking</button>
+          </form>
+        </div>
+      {{/myCourses}}
+    </div>
+  {{/myCourses.length}}
+
+  {{^myCourses.length}}
+    <p>No courses booked yet.</p>
+  {{/myCourses.length}}
+
+
+  <!-- Classes Booked -->
+  <h2 class="mt-4">Classes Booked</h2>
+
+  {{#myClasses.length}}
+    <div class="booking-list">
+      {{#myClasses}}
+        <div class="booking-card">
+          <h3>{{courseName}} - {{name}}</h3>
+          <p><strong>Date:</strong> {{date}} at {{time}}</p>
+          <p><strong>Location:</strong> {{location}}</p>
+
+          <form method="POST" action="/bookings/cancel/{{bookingId}}">
+            <button type="submit" class="btn-danger mt-1">Cancel Class Booking</button>
+          </form>
+        </div>
+      {{/myClasses}}
+    </div>
+  {{/myClasses.length}}
+
+  {{^myClasses.length}}
+    <p>No classes booked yet.</p>
+  {{/myClasses.length}}
+
+</div>
+
+{{> partials/footer }}

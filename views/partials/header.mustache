@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>{{title}}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- Dark Mode Toggle -->
+<div class="theme-toggle">
+  <input type="checkbox" id="toggle-dark" />
+  <label for="toggle-dark" class="toggle-label" title="Toggle Dark Mode">
+    <span class="sun">☀️</span>
+    <span class="moon">🌙</span>
+  </label>
+</div>
+
+<div class="container">
+
+  <header class="site-header">
+    <div class="branding">
+      <h1 class="logo">Dance Vibe</h1>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="main-nav">
+      <a href="/" class="nav-link">Home</a>
+      <a href="/about" class="nav-link">About</a>
+      <a href="/courses" class="nav-link">Courses</a>
+
+      {{#user.isAdmin}}
+        <a href="/dashboard" class="nav-link">Admin Dashboard</a>
+        <a href="/admin/users" class="nav-link">Manage Users</a>
+      {{/user.isAdmin}}
+
+      {{#user}}
+        <a href="/user-dashboard" class="nav-link">User Dashboard</a>
+        <a href="/my-bookings" class="nav-link">My Bookings</a>
+        <a href="/logout" class="btn">Logout</a>
+      {{/user}}
+
+      {{^user}}
+        <a href="/login" class="btn">Login</a>
+        <a href="/signup" class="btn-secondary">Sign Up</a>
+      {{/user}}
+    </nav>
+  </header>
+
+  <hr>
+
+<script src="/darkmode.js" defer></script>

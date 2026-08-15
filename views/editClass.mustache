@@ -1,0 +1,38 @@
+{{> partials/header}}
+
+<div class="container">
+
+  <h1 class="text-center mb-4">Edit Class</h1>
+
+  <form method="POST" action="/classes/edit/{{class._id}}" class="form-glass">
+
+    <label>Class Name</label>
+    <input type="text" name="name" value="{{class.name}}" required>
+
+    <label>Category</label>
+    <select name="category" required>
+      <option value="Beginner" {{#class.categoryBeginner}}selected{{/class.categoryBeginner}}>Beginner</option>
+      <option value="Intermediate" {{#class.categoryIntermediate}}selected{{/class.categoryIntermediate}}>Intermediate</option>
+      <option value="Advanced" {{#class.categoryAdvanced}}selected{{/class.categoryAdvanced}}>Advanced</option>
+    </select>
+
+    <label>Date</label>
+    <input type="date" name="date" value="{{class.date}}" required>
+
+    <label>Time</label>
+    <input type="time" name="time" value="{{class.time}}" required>
+
+    <label>Location</label>
+    <input type="text" name="location" value="{{class.location}}" required>
+
+    <label>Price (£)</label>
+    <input type="number" step="0.01" name="price" value="{{class.price}}" required>
+
+    <button type="submit" class="btn mt-2">Update Class</button>
+    <a href="/dashboard" class="btn-secondary mt-2">Cancel</a>
+
+  </form>
+
+</div>
+
+{{> partials/footer}}

@@ -1,0 +1,25 @@
+{{> partials/header }}
+
+<div class="container text-center">
+  <h1>Available Courses 💃🕺</h1>
+  <p>Ready to start dancing? Find a course below and get booking!</p>
+
+  {{#courses.length}}
+    <div class="course-grid mt-4">
+      {{#courses}}
+        <div class="course-card">
+          <h2>{{name}}</h2>
+          <p>{{description}}</p>
+
+          <a href="/course/{{_id}}" class="btn mt-2">View Course Details</a>
+        </div>
+      {{/courses}}
+    </div>
+  {{/courses.length}}
+
+  {{^courses.length}}
+    <p>No courses available at the moment.</p>
+  {{/courses.length}}
+</div>
+
+{{> partials/footer }}

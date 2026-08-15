@@ -1,0 +1,72 @@
+{{> partials/header }}
+
+<div class="container">
+
+  <h1 class="text-center">Welcome, {{user.username}} 👋</h1>
+  <p class="text-center mb-4">Here’s a quick look at your dance journey so far.</p>
+
+  <!-- Summary Stats Section -->
+  <div class="dashboard-stats">
+    <div class="stat-card">
+      <h2>{{myCourses.length}}</h2>
+      <p>Courses Booked</p>
+    </div>
+    <div class="stat-card">
+      <h2>{{myClasses.length}}</h2>
+      <p>Classes Booked</p>
+    </div>
+    <div class="stat-card">
+      <h2>{{#myClasses}}{{time}}{{/myClasses}}</h2>
+      <p>Next Class Time</p>
+    </div>
+  </div>
+
+  <hr class="mt-5 mb-5">
+
+  <!-- Upcoming Classes -->
+  <h2>📅 Your Upcoming Classes</h2>
+  {{#myClasses.length}}
+    <div class="class-listing mt-3">
+      {{#myClasses}}
+        <div class="class-card">
+          <h3>{{courseName}} - {{name}}</h3>
+          <p>{{date}} at {{time}} | {{location}}</p>
+          <p>Level: {{category}} | Price: £{{price}}</p>
+          <form method="POST" action="/bookings/cancel/{{bookingId}}">
+            <button type="submit" class="btn-secondary mt-1">Cancel Booking</button>
+          </form>
+        </div>
+      {{/myClasses}}
+    </div>
+  {{/myClasses.length}}
+  {{^myClasses.length}}
+    <p>You haven’t booked any classes yet. Why not <a href="/courses">explore our classes</a>?</p>
+  {{/myClasses.length}}
+
+  <hr class="mt-5 mb-5">
+
+  <!-- Enrolled Courses -->
+  <h2>📚 Your Enrolled Courses</h2>
+  {{#myCourses.length}}
+    <div class="course-grid mt-3">
+      {{#myCourses}}
+        <div class="course-card">
+          <h3>{{name}}</h3>
+          <p>{{description}}</p>
+          <p><strong>Location:</strong> {{location}}</p>
+          <p><strong>Duration:</strong> {{startDate}} to {{endDate}}</p>
+          
+          <form method="POST" action="/bookings/cancel/{{bookingId}}">
+            <button type="submit" class="btn-danger mt-1">Cancel Course</button>
+          </form>
+        </div>
+      {{/myCourses}}
+    </div>
+  {{/myCourses.length}}
+  {{^myCourses.length}}
+    <p>No course bookings yet — find your rhythm <a href="/courses">here</a>.</p>
+  {{/myCourses.length}}
+
+</div>
+
+{{> partials/footer }}

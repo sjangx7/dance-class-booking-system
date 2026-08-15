@@ -1,0 +1,37 @@
+{{> partials/header }}
+
+<div class="container">
+  <h1>Manage Users 👥</h1>
+  <p class="mb-4">Add, promote, or remove users from the system.</p>
+
+  {{#users.length}}
+    <div class="manage-users-container">
+      {{#users}}
+        <div class="admin-card">
+          <h3>{{username}}</h3>
+          <p><strong>Role:</strong> {{#isAdmin}}Organiser{{/isAdmin}}{{^isAdmin}}User{{/isAdmin}}</p>
+
+          <div class="admin-actions">
+            {{^isAdmin}}
+              <form method="POST" action="/admin/users/promote/{{_id}}">
+                <button type="submit" class="btn-secondary">Promote to Organiser</button>
+              </form>
+            {{/isAdmin}}
+
+            <form method="POST" action="/admin/users/delete/{{_id}}" onsubmit="return confirm('Are you sure you want to delete this user?');">
+              <button type="submit" class="btn-danger">Delete User</button>
+            </form>
+          </div>
+        </div>
+      {{/users}}
+    </div>
+  {{/users.length}}
+
+  {{^users.length}}
+    <p>No users found.</p>
+  {{/users.length}}
+
+  <a href="/dashboard" class="btn mt-4 back-to-dashboard">Back to Dashboard</a>
+</div>
+
+{{> partials/footer }}

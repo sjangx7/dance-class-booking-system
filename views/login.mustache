@@ -1,0 +1,25 @@
+{{> partials/header }}
+
+<h2 style="margin-bottom: 10px;">Welcome Back 👋</h2>
+<p style="margin-bottom: 25px;">Log in to manage your bookings and join new dance classes.</p>
+
+{{#error}}
+  <p style="color: red; font-weight: 500;">{{error}}</p>
+{{/error}}
+
+<form method="POST" action="/login">
+  <label for="username">Username</label>
+  <input type="text" id="username" name="username" required>
+
+  <label for="password">Password</label>
+  <input type="password" id="password" name="password" required>
+
+  <button type="submit" class="btn" style="margin-top: 10px;">Login</button>
+</form>
+
+<p style="margin-top: 20px;">
+  Don’t have an account yet?
+  <a href="/signup" class="btn-secondary">Sign up here</a>
+</p>
+
+{{> partials/footer }}

@@ -1,0 +1,19 @@
+{{> partials/header }}
+
+<h2>Sign Up</h2>
+
+{{#error}}<p style="color:red;">{{error}}</p>{{/error}}
+
+<form method="POST" action="/signup">
+  <label>Username</label>
+  <input type="text" name="username" required>
+
+  <label>Password</label>
+  <input type="password" name="password" required>
+
+  <button type="submit" class="btn">Create Account</button>
+</form>
+
+<p style="margin-top: 15px;">Already have an account? <a href="/login">Log in</a></p>
+
+{{> partials/footer }}

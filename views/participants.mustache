@@ -1,0 +1,27 @@
+{{> partials/header }}
+
+<div class="container">
+
+  <h1>Class Participants List 📝</h1>
+  <p style="margin-bottom: 20px;">Here are all the bookings for this class.</p>
+
+  {{#participants.length}}
+    <ul style="padding: 0; list-style: none;">
+      {{#participants}}
+        <li style="background: rgba(255,255,255,0.07); margin-bottom: 12px; padding: 10px; border-radius: 8px;">
+          <strong>{{name}}</strong><br>
+          Email: {{email}}
+        </li>
+      {{/participants}}
+    </ul>
+  {{/participants.length}}
+
+  {{^participants.length}}
+    <p>No participants have booked this class yet.</p>
+  {{/participants.length}}
+
+  <a href="/dashboard" class="btn-secondary" style="margin-top: 20px; display:inline-block;">← Back to Dashboard</a>
+
+</div>
+
+{{> partials/footer }}

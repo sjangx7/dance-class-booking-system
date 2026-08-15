@@ -1,0 +1,875 @@
+/* =====================
+   IMPORT FONTS
+===================== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+/* =====================
+   VARIABLES
+===================== */
+:root {
+  --primary: #6e4bb0;
+  --secondary: #e0b0ff;
+  --secondary-hover: #d499f9;
+  --background-light: #f4f4f7;
+  --background-dark: #1a1a1a;
+  --glass: rgba(255, 255, 255, 0.1);
+  --text-dark: #2c2c2c;
+  --text-light: #f9f9f9;
+  --shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+/* =====================
+   BASE STYLES
+===================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color: var(--text-dark);
+  background: var(--background-light) url('/public/images/Pic1.jpg') center/cover fixed no-repeat;
+  line-height: 1.7;
+  transition: background 0.4s, color 0.4s;
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 60px 20px;
+}
+
+/* =====================
+   TYPOGRAPHY
+===================== */
+h1, h2, h3 {
+  margin-bottom: 20px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+p {
+  margin-bottom: 15px;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: 0.3s;
+}
+
+/* =====================
+   HEADER
+===================== */
+.site-header {
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  padding: 20px 30px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 50px;
+}
+
+.logo {
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--secondary);
+}
+
+.main-nav, .user-nav {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.main-nav a, .user-nav a {
+  padding: 10px 16px;
+  border-radius: 6px;
+  transition: all 0.3s;
+}
+
+.main-nav a:hover, .user-nav a:hover {
+  background: var(--secondary-hover);
+  color: var(--text-light);
+}
+
+/* =====================
+   CARDS & LAYOUT
+===================== */
+.course-grid, .dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.course-card, .booking-card, .admin-card {
+  background: var(--glass);
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.course-card:hover, .booking-card:hover, .admin-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+
+
+/* =====================
+   BUTTONS
+===================== */
+
+/* Small Button for Admin - Edit / Minor Actions */
+.btn-small {
+  padding: 6px 12px;
+  font-size: 14px;
+  border-radius: 6px;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.btn-small:hover {
+  transform: translateY(-1px);
+}
+
+.btn, .btn-secondary {
+  padding: 12px 24px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn {
+  background: var(--secondary);
+  color: var(--primary);
+}
+
+.btn:hover {
+  background: var(--secondary-hover);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: var(--primary);
+  color: var(--text-light);
+}
+
+.btn-secondary:hover {
+  background: #4b3294;
+}
+
+/* =====================
+   FORMS
+===================== */
+form {
+  background: var(--glass);
+  padding: 30px;
+  border-radius: 12px;
+  backdrop-filter: blur(6px);
+  box-shadow: var(--shadow);
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 14px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  background: rgba(255,255,255,0.9);
+  color: var(--text-dark);
+  border: none;
+  transition: box-shadow 0.3s;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--secondary-hover);
+}
+
+/* =====================
+   DARK MODE
+===================== */
+body.dark-mode {
+  background: var(--background-dark);
+  color: var(--text-light);
+}
+
+body.dark-mode .site-header,
+body.dark-mode .course-card,
+body.dark-mode .booking-card,
+body.dark-mode form {
+  background: rgba(0,0,0,0.5);
+}
+
+/* =====================
+   FOOTER
+===================== */
+footer {
+  margin-top: 50px;
+  text-align: center;
+  color: #ccc;
+  font-size: 14px;
+  padding-bottom: 20px;
+}
+
+/* =====================
+   COURSES
+===================== */
+.course-header {
+  margin-bottom: 40px;
+}
+
+.course-location, .course-price, .class-meta, .class-category, .class-price {
+  font-weight: 500;
+  margin: 8px 0;
+  color: var(--primary);
+}
+
+.class-listing {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.class-card {
+  background: var(--glass);
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+  transition: 0.3s;
+}
+
+.class-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+
+/* =====================
+   RESPONSIVE
+===================== */
+@media(max-width: 768px) {
+  .site-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .main-nav, .user-nav {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+/* ==========================
+   ADMIN DASHBOARD STYLES
+========================== */
+
+.admin-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+  padding-top: 20px;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.admin-header h1 {
+  font-size: 36px;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+.admin-header .btn {
+  margin-top: 10px;
+}
+
+.admin-section {
+  background: var(--glass);
+  padding: 35px;
+  border-radius: 15px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+  transition: 0.3s;
+}
+
+.admin-section:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.admin-section h2 {
+  font-size: 28px;
+  margin-bottom: 25px;
+  color: var(--primary);
+  border-bottom: 2px solid var(--secondary);
+  padding-bottom: 8px;
+}
+
+.admin-course {
+  margin-bottom: 40px;
+  padding: 25px 30px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s, box-shadow 0.3s;
+  position: relative;
+}
+
+.admin-course:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.admin-course h3 {
+  font-size: 24px;
+  color: var(--primary);
+  margin-bottom: 12px;
+  border-left: 4px solid var(--secondary);
+  padding-left: 12px;
+}
+
+.admin-course p {
+  color: var(--text-dark);
+  opacity: 0.85;
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+.admin-course .divider {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  margin: 20px 0;
+}
+
+.admin-course:last-child {
+  margin-bottom: 0;
+}
+
+.admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.admin-actions button,
+.admin-actions a {
+  padding: 10px 18px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 8px;
+  text-align: center;
+  flex: 0 0 auto;
+  min-width: 120px;
+  transition: all 0.3s ease;
+}
+
+.admin-actions .btn {
+  background: var(--secondary);
+  color: var(--primary);
+}
+
+.admin-actions .btn:hover {
+  background: var(--secondary-hover);
+  transform: translateY(-2px);
+}
+
+.admin-actions .btn-secondary {
+  background: var(--primary);
+  color: var(--text-light);
+}
+
+.admin-actions .btn-secondary:hover {
+  background: #4b3294;
+}
+
+.admin-class-list {
+  margin-top: 20px;
+}
+
+.admin-class {
+  background: rgba(255,255,255,0.07);
+  padding: 15px 20px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.admin-class strong {
+  color: var(--primary);
+}
+
+.add-class-btn {
+  display: inline-block;
+  margin-top: 20px;
+}
+
+.admin-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.action-buttons button,
+.action-buttons a {
+  flex: 1;
+  min-width: 140px;
+}
+
+/* ==========================
+   Admin Users - Manage Users
+========================== */
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+}
+
+.admin-card {
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.admin-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.admin-card h3 {
+  margin-bottom: 10px;
+  font-size: 22px;
+  color: var(--primary);
+}
+
+.admin-card p {
+  margin-bottom: 15px;
+  font-size: 15px;
+  color: var(--text-dark);
+}
+
+.admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.admin-actions button {
+  flex: 1;
+  min-width: 140px;
+  font-size: 15px;
+}
+
+.btn-danger {
+  background-color: #dc3545;
+  color: #fff;
+  transition: background 0.3s;
+}
+
+.btn-danger:hover {
+  background-color: #b02a37;
+}
+
+.manage-users-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-bottom: 4rem; /* Space below grid so button doesn't overlap */
+}
+
+.back-to-dashboard {
+  display: inline-block;
+  margin-top: 2rem; /* Space above button */
+}
+
+
+
+/* User Dashboard */
+
+/* =====================
+   USER DASHBOARD STYLES
+===================== */
+
+.dashboard-stats {
+  display: flex;
+  gap: 30px;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  margin: 40px 0;
+}
+
+.stat-card {
+  flex: 1;
+  min-width: 200px;
+  background: linear-gradient(145deg, #f2e8ff, #f9f0ff);
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.stat-card h2 {
+  font-size: 40px;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+.stat-card p {
+  font-size: 16px;
+  color: #555;
+  font-weight: 500;
+}
+
+
+/* =====================
+   CLASS / COURSE SECTIONS
+===================== */
+
+.class-listing,
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+  margin-top: 20px;
+}
+
+.class-card,
+.course-card {
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+}
+
+.class-card:hover,
+.course-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.class-card h3,
+.course-card h3 {
+  color: var(--primary);
+  margin-bottom: 10px;
+  font-size: 22px;
+}
+
+.booking-card p,
+.course-card p,
+.class-card p {
+  margin: 6px 0;
+  font-size: 15px;
+  color: #444;
+}
+
+
+/* =====================
+   Buttons
+===================== */
+
+.btn-danger {
+  background: #dc3545;
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  transition: 0.3s ease;
+  font-weight: 600;
+}
+
+.btn-danger:hover {
+  background: #b02a37;
+}
+
+.btn-secondary {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  transition: 0.3s ease;
+  font-weight: 600;
+}
+
+.btn-secondary:hover {
+  background: #4b3294;
+}
+
+/* Responsive tweaks */
+@media(max-width: 768px) {
+  .dashboard-stats {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .stat-card {
+    width: 100%;
+    max-width: 300px;
+  }
+}
+
+.dashboard-stats {
+  display: flex;
+  gap: 30px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.stat-card {
+  flex: 1;
+  min-width: 180px;
+  background: var(--glass);
+  padding: 25px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.stat-card h2 {
+  font-size: 36px;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+
+
+/* Landing Hero */
+.landing-hero {
+  background: rgba(0,0,0,0.6) url('/public/images/Pic1.jpg') center/cover no-repeat;
+  padding: 120px 20px;
+  text-align: center;
+  color: var(--text-light);
+  border-radius: 12px;
+  margin-bottom: 60px;
+}
+
+.landing-hero .hero-content h1 {
+  font-size: 50px;
+  margin-bottom: 20px;
+}
+
+.landing-hero .hero-content p {
+  font-size: 20px;
+  margin-bottom: 30px;
+}
+
+.landing-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+  margin-top: 40px;
+}
+
+.landing-features .feature {
+  text-align: center;
+}
+
+.landing-features img {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+
+
+/* Responsive Admin Layout */
+@media(max-width: 768px) {
+  .admin-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .admin-actions {
+    flex-direction: column;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+  }
+}
+
+/* =========================================================
+   PORTFOLIO POLISH — ADMIN DASHBOARD / USER MANAGEMENT
+   Added for cleaner, compact action controls and responsive layout
+========================================================= */
+
+/* Keep admin action rows compact instead of stretching controls */
+.admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+/* Global form styles are intentionally removed inside admin action rows */
+.admin-actions form {
+  display: inline-flex;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  border-radius: 0;
+}
+
+/* Prevent admin links/buttons from becoming full-width */
+.admin-actions button,
+.admin-actions a,
+.admin-actions form button {
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 118px;
+  padding: 10px 18px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  border-radius: 8px;
+  text-align: center;
+}
+
+/* Course cards get more consistent spacing */
+.admin-course {
+  padding: 28px 30px;
+}
+
+.admin-course h4 {
+  margin: 28px 0 12px;
+}
+
+/* Each class displays details on the left and actions on the right */
+.admin-class {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  padding: 18px 20px;
+}
+
+.admin-class .admin-actions {
+  margin-top: 0;
+  justify-content: flex-end;
+}
+
+/* Keep add-class button aligned and separated from class rows */
+.add-class-btn {
+  margin-top: 24px;
+}
+
+/* Make course-level controls neat and compact */
+.admin-controls,
+.action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.action-buttons button,
+.action-buttons a {
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 120px;
+}
+
+/* Manage Users cards: remove oversized form containers */
+.admin-card .admin-actions {
+  align-items: center;
+}
+
+.admin-card .admin-actions form {
+  flex: 0 0 auto;
+}
+
+.admin-card .admin-actions button,
+.admin-card .admin-actions a {
+  min-width: 150px;
+}
+
+/* Prevent destructive controls from visually dominating the page */
+.btn-danger {
+  min-width: 120px;
+}
+
+/* Slightly cleaner hierarchy on admin dashboard */
+.admin-header {
+  gap: 16px;
+}
+
+.admin-section {
+  overflow: hidden;
+}
+
+/* Responsive admin behaviour */
+@media (max-width: 768px) {
+  .admin-class {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .admin-class .admin-actions {
+    justify-content: flex-start;
+  }
+
+  .admin-actions,
+  .admin-controls,
+  .action-buttons {
+    width: 100%;
+  }
+
+  .admin-actions button,
+  .admin-actions a,
+  .admin-actions form,
+  .admin-actions form button,
+  .admin-controls button,
+  .admin-controls a,
+  .action-buttons button,
+  .action-buttons a {
+    width: 100%;
+  }
+
+  .admin-actions form {
+    display: block;
+  }
+}
